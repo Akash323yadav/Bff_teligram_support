@@ -1,0 +1,490 @@
+### ===============================
+### 1️ ROOT NODE
+### ===============================
+POST http://localhost:4000/api/parameters
+Content-Type: application/json
+
+{
+  "key": "SNACKS",
+  "label": "Vending Machine"
+}
+
+### ===============================
+###  LEVEL 1 – WIFI
+### ===============================
+POST http://localhost:4000/api/parameters
+Content-Type: application/json
+
+{
+  "key": "WIFI",
+  "label": "WiFi Issues",
+  "parentKey": "SNACKS"
+}
+
+### ===============================
+###  LEVEL 2 – WIFI_CHECK
+### ===============================
+POST http://localhost:4000/api/parameters
+Content-Type: application/json
+
+{
+  "key": "WIFI_CHECK",
+  "label": "WiFi Check",
+  "parentKey": "WIFI"
+}
+
+### ===============================
+###  LEVEL 3 – SIGNAL_ISSUE
+### ===============================
+POST http://localhost:4000/api/parameters
+Content-Type: application/json
+
+{
+  "key": "SIGNAL_ISSUE",
+  "label": "Signal Issue",
+  "parentKey": "WIFI_CHECK"
+}
+
+### ===============================
+###  LEVEL 4 – LOW_SIGNAL
+### ===============================
+POST http://localhost:4000/api/parameters
+Content-Type: application/json
+
+{
+  "key": "LOW_SIGNAL",
+  "label": "Low Signal Strength",
+  "parentKey": "SIGNAL_ISSUE"
+}
+
+### ===============================
+### 
+### LEVEL 5 – UPDATE LOW_SIGNAL PARAMETER
+### ===============================
+PUT http://localhost:4000/api/parameters/LOW_SIGNAL
+Content-Type: application/json
+
+{
+  "title": "Low WiFi Signal Issue",
+  "description": "Steps to resolve low WiFi signal problems in vending machine",
+  "steps": [
+    "Check WiFi router placement",
+    "Ensure router is powered ON",
+    "Reduce distance between machine and router",
+    "Restart the vending machine",
+    "Reconnect WiFi from system settings"
+  ],
+  "video": "BAACAgUAAxkDAAIDhWlYsfo0bfuWMUOS9QjU7zxkRcz5AALVFgACwRHIVh21J0uPGwO6OAQ"
+}
+
+
+
+###
+PUT http://localhost:4000/api/parameters/SENSOR_BLOCK
+Content-Type: application/json
+
+{
+  "title": "Sensor Blocked Issue",
+  "description": "Steps to resolve sensor blockage in vending machine",
+  "steps": [
+    "Clean the sensor area",
+    "Check for physical obstructions",
+    "Reset the sensor settings cuvfygffaudgydfuigfyvgfy"
+  ],
+  "video": "BAACAgUAAxkDAAIDhWlYsfo0bfuWMUOS9QjU7zxkRcz5AALVFgACwRHIVh21J0uPGwO6OAQ"
+}
+
+
+
+
+
+###
+GET http://localhost:4000/api/parameters?parentKey=WIFI
+
+
+
+
+
+###
+PATCH http://localhost:4000/api/parameters/STEP_2
+Content-Type: application/json
+
+{
+  "label": "Step 2 – Clean Sensor Area"
+}
+
+
+###
+PUT http://localhost:4000/api/parameters/STEP_2
+Content-Type: application/json
+
+{
+  "title": "Sensor Blocked Issue",
+  "description": "Steps to resolve sensor blockage in vending machine",
+  "steps": [
+    "Clean the sensor area",
+    "Check for physical obstructions",
+    "Reset the sensor settings"
+  ],
+  "video": "BAACAgUAAxkDAAIDhWlYsfo0bfuWMUOS9QjU7zxkRcz5AALVFgACwRHIVh21J0uPGwO6OAQ"
+}
+
+###
+
+POST http://localhost:4000/api/parameters/bulk
+Content-Type: application/json
+
+{
+  "key": "SNACKS",
+  "label": "Snacks Machine",
+  "children": [
+    {
+      "key": "COIL_CHANGE",
+      "label": "Coil Change",
+      "children": [
+        {
+          "key": "SINGLE_COIL_CHANGE",
+          "label": "Single Coil Change"
+        },
+        {
+          "key": "DOUBLE_COIL_CHANGE",
+          "label": "Double Coil Change"
+        }
+      ]
+    },
+    { "key": "MOTOR_CHANGE", "label": "Motor Change" },
+    { "key": "LAN_WIRE_INSTALL", "label": "Lan Wire Installation" },
+    { "key": "TEST_COIL", "label": "Testing Any Coil" },
+    { "key": "MOTOR_TO_HOME", "label": "Motor to Home" },
+    { "key": "TEMP_CHECK", "label": "Temperature Check" },
+    { "key": "WIFI_CONNECTION", "label": "WiFi Connection" },
+    { "key": "SENSOR_BLOCK", "label": "Sensor Block" },
+    { "key": "MOTOR_FAILED", "label": "Motor Failed" },
+    { "key": "VMC_ERROR", "label": "VMC Error" },
+    { "key": "DISPLAY_ERROR", "label": "Display Error" },
+    { "key": "TEMPERATURE_CHECK", "label": "Temperature Check" }
+  ]
+}
+
+###
+PUT http://localhost:4000/api/parameters/SINGLE_COIL_CHANGE
+Content-Type: application/json
+
+{
+  "title": "Single Coil Change",
+  "description": "Procedure to replace a single product coil in the snacks vending machine",
+  "steps": [
+    "Switch OFF the vending machine power",
+    "Open the front door of the machine",
+    "Identify the faulty single coil",
+    "Disconnect the coil wiring carefully",
+    "Remove the damaged coil from the tray",
+    "Install the new single coil properly",
+    "Reconnect the wiring securely",
+    "Close the machine door",
+    "Switch ON the power and test the coil"
+  ],
+  "video": "BAACAgUAAxkDAAIGd2lePpO1Jdm7pJMlwxj_R_JGhgYTAALsGQACslHxVjyW2ugOwlx5OAQ"
+}
+###
+PUT http://localhost:4000/api/parameters/DOUBLE_COIL_CHANGE
+Content-Type: application/json
+
+{
+  "title": "Double Coil Change",
+  "description": "Procedure to replace a double coil assembly in the snacks vending machine",
+  "steps": [
+    "Turn OFF the vending machine power supply",
+    "Open the vending machine door",
+    "Locate the double coil setup",
+    "Disconnect both coil connectors",
+    "Remove the faulty double coil assembly",
+    "Install the new double coil unit",
+    "Reconnect both coils firmly",
+    "Close the machine door",
+    "Power ON the machine and perform a test vend"
+  ],
+  "video": "BAACAgUAAxkDAAIGeGlePtjJusi7MbbDTuDQkdEtxnteAALtGQACslHxVprJqKuI1ZkVOAQ"
+}
+
+
+
+###
+###
+PUT http://localhost:4000/api/parameters/COIL_CHANGE
+Content-Type: application/json
+
+{
+  "title": "Coil Change",
+  "description": "Steps to change the coil in the vending machine",
+  "steps": [
+    "Power off the machine",
+    "Remove the old coil",
+    "Install the new coil",
+    "Power on the machine"
+  ],
+  "video": "BAACAgUAAxkDAAIGLWleLDWvTlPH_RVP8n-3M2UZuHXsAALGGQACslHxVsFR34czTN3dOAQ"
+}
+
+###
+PUT http://localhost:4000/api/parameters/MOTOR_CHANGE
+Content-Type: application/json
+
+{
+  "title": "Motor Change",
+  "description": "Steps to replace the motor in the vending machine",
+  "steps": [
+    "Switch off power",
+    "Remove faulty motor",
+    "Install new motor",
+    "Test motor operation"
+  ],
+  "video": "BAACAgUAAxkDAAIGM2leLHqmUcr-SUjOtaP10hprVVvUAALHGQACslHxVqcHtxyCsrQSOAQ"
+}
+
+###
+PUT http://localhost:4000/api/parameters/LAN_WIRE_INSTALL
+Content-Type: application/json
+
+{
+  "title": " Lan Wire Installation",
+  "description": "Procedure to install fan wiring safely",
+  "steps": [
+    "Disconnect main power",
+    "Identify fan terminals",
+    "Connect wire securely",
+    "Power on and test fan"
+  ],
+  "video": "BAACAgUAAxkDAAIGNGleLKzLpsHoaU6cnZKqztQjp1EoAALIGQACslHxVtZNs6q0jEO5OAQ"
+}
+
+###
+PUT http://localhost:4000/api/parameters/TEST_COIL
+Content-Type: application/json
+
+{
+  "title": "Testing Any Coil",
+  "description": "Steps to test coil functionality",
+  "steps": [
+    "Switch off machine",
+    "Use multimeter",
+    "Check resistance",
+    "Replace if faulty"
+  ],
+  "video": "BAACAgUAAxkDAAIGNWleLMtj3TJlgK-NfkS1Sh7YDyn3AALJGQACslHxVrVostVscyWSOAQ"
+}
+
+###
+PUT http://localhost:4000/api/parameters/MOTOR_TO_HOME
+Content-Type: application/json
+
+{
+  "title": "Motor to Home",
+  "description": "Steps to bring motor to home position",
+  "steps": [
+    "Enter service mode",
+    "Run motor reset",
+    "Confirm home position",
+    "Exit service mode"
+  ],
+  "video": "BAACAgUAAxkDAAIGNmleLO71pSrvEgeYIgZMBeD9-SY7AALKGQACslHxVmmDgQeUvyhMOAQ"
+}
+
+###
+PUT http://localhost:4000/api/parameters/TEMP_CHECK
+Content-Type: application/json
+
+{
+  "title": "Temperature Check",
+  "description": "Check machine temperature readings",
+  "steps": [
+    "Open service panel",
+    "Read temperature sensor",
+    "Compare with standard",
+    "Calibrate if required"
+  ],
+  "video": "BAACAgUAAxkDAAIGN2leLQpqLOe19M4Zkv2VIpSRdQY_AALLGQACslHxVvIr9cljV3xbOAQ"
+}
+
+###
+PUT http://localhost:4000/api/parameters/WIFI_CONNECTION
+Content-Type: application/json
+
+{
+  "title": "WiFi Connection",
+  "description": "Steps to connect machine to WiFi",
+  "steps": [
+    "Open network settings",
+    "Select WiFi",
+    "Enter password",
+    "Confirm connection"
+  ],
+  "video": "BAACAgUAAxkDAAIGOGleLScEU7tm1WGOUR4ZTQACLTMCAALMGQACslHxVmSBd7JBiv3pOAQ"
+}
+
+###
+PUT http://localhost:4000/api/parameters/SENSOR_BLOCK
+Content-Type: application/json
+
+{
+  "title": "Sensor Block",
+  "description": "Steps to clear blocked sensor",
+  "steps": [
+    "Power off machine",
+    "Clean sensor area",
+    "Remove obstructions",
+    "Restart machine"
+  ],
+  "video": "BAACAgUAAxkDAAIGOWleLT9gBIVW-519CPmcfN0NLw0JAALNGQACslHxVu3J33Zj40XdOAQ"
+}
+
+###
+PUT http://localhost:4000/api/parameters/MOTOR_FAILED
+Content-Type: application/json
+
+{
+  "title": "Motor Failed",
+  "description": "Steps to resolve motor failure",
+  "steps": [
+    "Check motor wiring",
+    "Test motor voltage",
+    "Replace motor if needed",
+    "Test vending"
+  ],
+  "video": "BAACAgUAAxkDAAIGOmleLXTnDrHG0vL3x4Qpamg6T8ZEAALOGQACslHxVjueegaWEJshOAQ"
+}
+
+###
+PUT http://localhost:4000/api/parameters/VMC_ERROR
+Content-Type: application/json
+
+{
+  "title": "VMC Error",
+  "description": "Steps to resolve VMC error",
+  "steps": [
+    "Restart controller",
+    "Check communication cable",
+    "Reset VMC",
+    "Test operation"
+  ],
+  "video": "BAACAgUAAxkDAAIGO2leLa36pC5xmkXI23RHvimQni7vAALPGQACslHxVp_xn7z29q4FOAQ"
+}
+
+###
+PUT http://localhost:4000/api/parameters/DISPLAY_ERROR
+Content-Type: application/json
+
+{
+  "title": "Display Error",
+  "description": "Steps to fix display issues",
+  "steps": [
+    "Check display cable",
+    "Restart machine",
+    "Replace display if required",
+    "Test screen output"
+  ],
+  "video": "BAACAgUAAxkDAAIGPGleLcs1N1k4eUaorM4DIznctXNlAALQGQACslHxVvUJrbVuAAGygjgE"
+}
+
+###
+PUT http://localhost:4000/api/parameters/WIFI_CONNECTION
+Content-Type: application/json
+
+{
+  "title": "WiFi Connection",
+  "description": "Steps to connect the vending machine to WiFi",
+  "steps": [
+    "Power on the vending machine",
+    "Open the service menu",
+    "Navigate to network or WiFi settings",
+    "Select the available WiFi network",
+    "Enter the WiFi password",
+    "Confirm and save the settings",
+    "Wait for connection confirmation",
+    "Verify internet connectivity"
+  ],
+  "video": "BAACAgUAAxkDAAIGPWleL9cWYspR5d8EcXus1aBlRX6mAALTGQACslHxVhRP5eLQ6W5MOAQ"
+}
+###
+PUT http://localhost:4000/api/parameters/TEMPERATURE_CHECK
+Content-Type: application/json
+
+{
+  "title": "Temperature Check",
+  "description": "Steps to check machine temperature readings",
+  "steps": [
+    "Open service panel",
+    "Read temperature sensor",
+    "Compare with standard",
+    "Calibrate if required"
+  ],
+  "video": "BAACAgUAAxkDAAIGcGleO4DagDexChHiet81ho5_5cKFAALmGQACslHxVjae1YH44LP4OAQ"
+}
+###
+PUT http://localhost:4000/api/parameters/COIL_CHANGE
+Content-Type: application/json
+
+{
+  "title": "Coil Change",
+  "children": [
+    {
+      "key": "SINGLE_COIL_CHANGE",
+      "label": "Single Coil Change"
+    },
+    {
+      "key": "DOUBLE_COIL_CHANGE",
+      "label": "Double Coil Change"
+    }
+  ]
+}
+###
+POST http://localhost:4000/api/parameters
+Content-Type: application/json
+
+{
+  "key": "COIL_CHANGE",
+  "label": "Double Coil Change",
+  "parentKey": "COIL_CHANGE"
+}
+
+###
+POST http://localhost:4000/api/parameters/bulk
+Content-Type: application/json
+
+{
+  "key": "COFFEE",
+  "label": "Coffee Machine",
+  "children": [
+    {
+      "key": "CLEANING_ACTIONS",
+      "label": "Cleaning",
+      "children": [
+        { "key": "BREWER_CLEANING", "label": "Coffee Brewer Cleaning" },
+        { "key": "MIXER_CLEANING", "label": "Mixer Cleaning" },
+        { "key": "DRY_BIN_CLEANING", "label": "Dry Bin Cleaning" },
+        { "key": "CUP_CLEANING", "label": "Cup Cleaning" },
+        { "key": "CANISTER_CLEANING", "label": "Canister Cleaning" }
+      ]
+    },
+    {
+      "key": "ERROR_HANDLING",
+      "label": "Error Handling",
+      "children": [
+        { "key": "MACHINE_JAM", "label": "Machine Jam" },
+        { "key": "NO_WATER", "label": "No Water" },
+        { "key": "HEATER_ERROR", "label": "Heater Error" }
+      ]
+    },
+    {
+      "key": "REMOTE_COMMAND",
+      "label": "Remote Command",
+      "children": [
+        { "key": "DRINK_TEST", "label": "Drink Test" },
+        { "key": "RESTART_MACHINE", "label": "Restart Machine" },
+        { "key": "RINSING", "label": "Rinsing" },
+        { "key": "ERROR_LOGS", "label": "Error Logs" },
+        { "key": "FREE_DRINK", "label": "Free Drink" }
+      ]
+    }
+  ]
+}
